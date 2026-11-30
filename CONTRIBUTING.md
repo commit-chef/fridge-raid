@@ -2,6 +2,8 @@
 
 `fridge-raid`에서 같이 작업할 때 지키는 규칙이다.
 
+코드 작성 규칙은 [백엔드 코딩 규칙](./docs/backend-conventions.md)을 본다.
+
 ## 작업 흐름
 
 1. `main`에서 브랜치를 딴다 (예: `chore/backend-setup`)
