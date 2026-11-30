@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:fridgeraid;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: always
+  health:
+    redis:
+      enabled: false   # Redis 없어도 health가 DOWN 안 되게
