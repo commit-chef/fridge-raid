@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/fridgeraid
+    username: fridgeraid
+    password: fridgeraid
+  data:
+    redis:
+      host: localhost
+      port: 6379
