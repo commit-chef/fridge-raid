@@ -3,13 +3,11 @@ spring:
     url: jdbc:h2:mem:fridgeraid;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
     username: sa
     password:
-mybatis:
-  mapper-locations: classpath:mapper/**/*.xml
-  type-aliases-package: com.fridgeraid.backend.domain
-  configuration:
-    map-underscore-to-camel-case: true   # expires_at → expiresAt 자동 매핑
-    default-fetch-size: 100
-    default-statement-timeout: 30
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
 management:
   endpoints:
     web:
