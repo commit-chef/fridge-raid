@@ -37,7 +37,29 @@ cd backend
 
 ### 프론트엔드
 
-프론트엔드 세팅 후 추가한다.
+`frontend/` 폴더에서 실행한다.
+
+```bash
+cd frontend
+pnpm format
+pnpm lint
+pnpm test
+pnpm build
+```
+
+| 명령 | 하는 일 | 실패하면 |
+| --- | --- | --- |
+| `pnpm format` | 따옴표, 줄바꿈, Tailwind 클래스 순서를 Prettier 규칙대로 자동으로 고친다. 로직은 바뀌지 않는다 | 고쳐진 파일이 `git status`에 나온다. 같이 커밋한다 |
+| `pnpm lint` | ESLint로 규칙 위반과 실수(안 쓰는 변수, 잘못된 Hook 사용 등)를 검사한다 | `파일:줄` 위치와 규칙 이름을 보고 고친다. `warning`은 커밋 가능, `error`는 고쳐야 한다 |
+| `pnpm test` | Vitest로 테스트를 전부 돌려서 동작이 깨지지 않았는지 확인한다 | `FAIL` 아래 테스트 이름과 `Expected`/`Received` 줄을 보고 고친다 |
+| `pnpm build` | 타입 오류와 정적 export에서 안 되는 코드(`[id]` 라우트, 서버 액션 등)를 잡는다. 성공하면 `out/` 폴더가 생긴다 | `Type error` 또는 `Error:` 아래 파일 위치를 보고 고친다 |
+
+참고
+
+- `pnpm` 명령은 `frontend/` 안에서만 된다. 루트에서 치면 `No package.json`이 나온다. 루트에서 실행하려면 `pnpm -C frontend format`
+- 정리 규칙 파일은 `frontend/.prettierrc`, 검사 규칙 파일은 `frontend/eslint.config.mjs`이다
+- 고치지 않고 검사만 하려면 `pnpm exec prettier --check .`
+- `build`가 오래 걸리면 타입만 빠르게 보는 `pnpm exec tsc --noEmit`을 쓸 수 있다. PR 올리기 전에는 `build`까지 한다
 
 ## 커밋 메시지
 
