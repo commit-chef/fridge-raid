@@ -60,7 +60,32 @@ cd backend
 
 ### 프론트엔드
 
-혜린 세팅 후 추가 예정
+필요한 것: Node.js 24, pnpm 10
+
+```bash
+# 1. 환경 변수 파일 만들기 (처음 한 번, frontend 폴더에서)
+cd frontend
+cp .env.example .env.local
+
+# 2. 패키지 설치 (처음 한 번, package.json이 바뀌었을 때)
+pnpm install
+
+# 3. 실행
+pnpm dev
+```
+
+Windows PowerShell에서는 1번을 `Copy-Item .env.example .env.local`로 실행한다.
+
+실행되면 확인한다.
+
+- 화면: http://localhost:3000
+- API 주소는 `.env.local`의 `NEXT_PUBLIC_API_URL`(기본 `http://localhost:8080`)이다. 백엔드를 먼저 띄워야 데이터가 보인다
+
+배포용 정적 파일을 만들려면 빌드한다. 결과는 `frontend/out/`에 생긴다.
+
+```bash
+pnpm build
+```
 
 ## 📁 프로젝트 구조
 
