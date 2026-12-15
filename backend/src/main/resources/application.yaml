@@ -9,6 +9,16 @@ spring:
     open-in-view: false
   jackson:
     time-zone: Asia/Seoul
+  # Supabase 로그인 토큰(JWT) 검증. SUPABASE_URL은 환경 변수로 넣는다 (예: https://abcd.supabase.co)
+  # 공개키는 첫 요청 때 jwk-set-uri에서 받아 온다. 값이 없으면 기본값으로 앱은 뜨지만 토큰 검증은 실패한다
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${SUPABASE_URL:http://localhost:54321}/auth/v1
+          jwk-set-uri: ${SUPABASE_URL:http://localhost:54321}/auth/v1/.well-known/jwks.json
+          jws-algorithms: ES256, RS256
+          audiences: authenticated
   batch:
     jdbc:
       initialize-schema: never   # 테이블은 Flyway로 만든다

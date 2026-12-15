@@ -9,6 +9,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
@@ -20,6 +21,7 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
  *          - CORS: 프론트 주소(app.cors.allowed-origins)에서 오는 요청을 허용한다.
  *          - 401/403: 필터에서 막힌 요청도 GlobalExceptionHandler와 같은 에러 형식으로 응답한다.
  *          - 토큰을 Authorization 헤더로 보내므로 쿠키는 쓰지 않는다. (allowCredentials false)
+ *          - 인증: Supabase JWT를 공개키(JWKS)로 검증한다. 세션은 만들지 않는다. (2026-12-14 전혜린)
  * 작성자 : 승주
  * 작성일 : 2026-12-01
  */
@@ -44,9 +46,14 @@ public class SecurityConfig {
 			.exceptionHandling(ex -> ex // 추가
 				.authenticationEntryPoint(authenticationEntryPoint)
 				.accessDeniedHandler(accessDeniedHandler))
+			.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 			.authorizeHttpRequests(auth -> auth
 				.requestMatchers(PUBLIC_PATHS).permitAll()
-				.anyRequest().authenticated());
+				.anyRequest().authenticated())
+			// Supabase access token(Authorization: Bearer ...) 검증. 잘못된 토큰도 같은 401 형식으로 응답한다
+			.oauth2ResourceServer(oauth2 -> oauth2
+				.jwt(Customizer.withDefaults())
+				.authenticationEntryPoint(authenticationEntryPoint));
 		return http.build();
 	}
 
