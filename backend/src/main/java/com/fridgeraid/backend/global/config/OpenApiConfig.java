@@ -20,20 +20,20 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class OpenApiConfig {
 
-    private static final String BEARER = "bearerAuth";
+	private static final String BEARER = "bearerAuth";
 
-    @Bean
-    OpenAPI openAPI() {
-        return new OpenAPI()
-            .info(new Info()
-                .title("냉장고 털이 API")
-                .description("냉장고 재료 관리와 레시피 추천 API")
-                .version("v1"))
-            .components(new Components()
-                .addSecuritySchemes(BEARER, new SecurityScheme()
-                    .type(SecurityScheme.Type.HTTP)
-                    .scheme("bearer")
-                    .bearerFormat("JWT")))
-            .addSecurityItem(new SecurityRequirement().addList(BEARER));
-    }
+	@Bean
+	OpenAPI openAPI() {
+		return new OpenAPI()
+			.info(new Info()
+				.title("냉장고 털이 API")
+				.description("냉장고 재료 관리와 레시피 추천 API")
+				.version("v1"))
+			.components(new Components()
+				.addSecuritySchemes(BEARER, new SecurityScheme()
+					.type(SecurityScheme.Type.HTTP)
+					.scheme("bearer")
+					.bearerFormat("JWT")))
+			.addSecurityItem(new SecurityRequirement().addList(BEARER));
+	}
 }

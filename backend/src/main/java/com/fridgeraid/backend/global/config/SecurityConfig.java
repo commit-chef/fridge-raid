@@ -28,7 +28,7 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 public class SecurityConfig {
 
 	private static final String[] PUBLIC_PATHS = {
-		"/actuator/health", "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**"
+		"/actuator/health", "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**", "/api/codes"
 	};
 
 	private final SecurityAuthenticationEntryPoint authenticationEntryPoint; // 추가
