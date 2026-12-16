@@ -31,3 +31,9 @@ management:
 app:
   cors:
     allowed-origins: http://localhost:3000
+  gemini:
+    base-url: https://generativelanguage.googleapis.com/v1beta
+    model: gemini-3.8-flash
+    api-key: ${GEMINI_API_KEY:}      # 환경변수에서 읽음. 없으면 빈 값
+    connect-timeout: 5s
+    read-timeout: 30s
