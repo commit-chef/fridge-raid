@@ -1,8 +1,11 @@
 package com.fridgeraid.backend.global.config;
 
+import com.fridgeraid.backend.global.security.DevUserAuthenticationFilter;
 import com.fridgeraid.backend.global.security.SecurityAccessDeniedHandler;
 import com.fridgeraid.backend.global.security.SecurityAuthenticationEntryPoint;
 import java.util.List;
+import java.util.UUID;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -10,6 +13,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.intercept.AuthorizationFilter;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -20,12 +24,17 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
  *          - CORS: 프론트 주소(app.cors.allowed-origins)에서 오는 요청을 허용한다.
  *          - 401/403: 필터에서 막힌 요청도 GlobalExceptionHandler와 같은 에러 형식으로 응답한다.
  *          - 토큰을 Authorization 헤더로 보내므로 쿠키는 쓰지 않는다. (allowCredentials false)
- * 작성자 : 승주
+ * 작성자 : 김승주
  * 작성일 : 2026-12-01
  */
 @Configuration
 @RequiredArgsConstructor
 public class SecurityConfig {
+    @Value("${app.dev-user.enabled:false}")
+    private boolean devUserEnabled;
+
+    @Value("${app.dev-user.id:}")
+    private String devUserId;
 
 	private static final String[] PUBLIC_PATHS = {
 		"/actuator/health", "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**", "/api/codes"
@@ -47,7 +56,10 @@ public class SecurityConfig {
 			.authorizeHttpRequests(auth -> auth
 				.requestMatchers(PUBLIC_PATHS).permitAll()
 				.anyRequest().authenticated());
-		return http.build();
+        if (devUserEnabled) {   // 추가: local 개발용 임시 사용자
+            http.addFilterBefore(new DevUserAuthenticationFilter(UUID.fromString(devUserId)), AuthorizationFilter.class);
+        }
+        return http.build();
 	}
 
 	@Bean
