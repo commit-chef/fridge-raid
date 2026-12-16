@@ -23,20 +23,20 @@ import org.springframework.web.filter.OncePerRequestFilter;
  */
 public class DevUserAuthenticationFilter extends OncePerRequestFilter {
 
-    private final UUID devUserId;
+	private final UUID devUserId;
 
-    public DevUserAuthenticationFilter(UUID devUserId) {
-        this.devUserId = devUserId;
-    }
+	public DevUserAuthenticationFilter(UUID devUserId) {
+		this.devUserId = devUserId;
+	}
 
-    @Override
-    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
-        throws ServletException, IOException {
-        if (request.getHeader(HttpHeaders.AUTHORIZATION) == null
-            && SecurityContextHolder.getContext().getAuthentication() == null) {
-            var auth = new UsernamePasswordAuthenticationToken(devUserId.toString(), null, List.of());
-            SecurityContextHolder.getContext().setAuthentication(auth);
-        }
-        chain.doFilter(request, response);
-    }
+	@Override
+	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
+		throws ServletException, IOException {
+		if (request.getHeader(HttpHeaders.AUTHORIZATION) == null
+			&& SecurityContextHolder.getContext().getAuthentication() == null) {
+			var auth = new UsernamePasswordAuthenticationToken(devUserId.toString(), null, List.of());
+			SecurityContextHolder.getContext().setAuthentication(auth);
+		}
+		chain.doFilter(request, response);
+	}
 }

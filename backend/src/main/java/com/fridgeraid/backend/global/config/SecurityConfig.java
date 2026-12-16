@@ -30,11 +30,11 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 @Configuration
 @RequiredArgsConstructor
 public class SecurityConfig {
-    @Value("${app.dev-user.enabled:false}")
-    private boolean devUserEnabled;
+	@Value("${app.dev-user.enabled:false}")
+	private boolean devUserEnabled;
 
-    @Value("${app.dev-user.id:}")
-    private String devUserId;
+	@Value("${app.dev-user.id:}")
+	private String devUserId;
 
 	private static final String[] PUBLIC_PATHS = {
 		"/actuator/health", "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**", "/api/codes"
@@ -56,10 +56,11 @@ public class SecurityConfig {
 			.authorizeHttpRequests(auth -> auth
 				.requestMatchers(PUBLIC_PATHS).permitAll()
 				.anyRequest().authenticated());
-        if (devUserEnabled) {   // 추가: local 개발용 임시 사용자
-            http.addFilterBefore(new DevUserAuthenticationFilter(UUID.fromString(devUserId)), AuthorizationFilter.class);
-        }
-        return http.build();
+		if (devUserEnabled) { // 추가: local 개발용 임시 사용자
+			http.addFilterBefore(new DevUserAuthenticationFilter(UUID.fromString(devUserId)),
+				AuthorizationFilter.class);
+		}
+		return http.build();
 	}
 
 	@Bean

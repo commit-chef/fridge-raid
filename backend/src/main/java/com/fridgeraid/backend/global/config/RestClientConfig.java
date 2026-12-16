@@ -19,16 +19,16 @@ import org.springframework.web.client.RestClient;
 @EnableConfigurationProperties(GeminiProperties.class)
 public class RestClientConfig {
 
-    @Bean
-    RestClient geminiRestClient(RestClient.Builder builder, GeminiProperties props) {
-        SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
-        factory.setConnectTimeout(props.connectTimeout());
-        factory.setReadTimeout(props.readTimeout());
+	@Bean
+	RestClient geminiRestClient(GeminiProperties props) {
+		SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
+		factory.setConnectTimeout(props.connectTimeout());
+		factory.setReadTimeout(props.readTimeout());
 
-        return builder
-            .baseUrl(props.baseUrl())
-            .defaultHeader("x-goog-api-key", props.apiKey())
-            .requestFactory(factory)
-            .build();
-    }
+		return RestClient.builder()
+			.baseUrl(props.baseUrl())
+			.defaultHeader("x-goog-api-key", props.apiKey())
+			.requestFactory(factory)
+			.build();
+	}
 }

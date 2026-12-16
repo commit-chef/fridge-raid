@@ -1,12 +1,12 @@
 package com.fridgeraid.backend.global.config;
 
-import com.fridgeraid.backend.global.security.CurrentUser;   // 추가
+import com.fridgeraid.backend.global.security.CurrentUser; // 추가
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.security.SecurityRequirement;
 import io.swagger.v3.oas.models.security.SecurityScheme;
-import org.springdoc.core.utils.SpringDocUtils;              // 추가
+import org.springdoc.core.utils.SpringDocUtils; // 추가
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -23,25 +23,25 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class OpenApiConfig {
 
-    private static final String BEARER = "bearerAuth";
+	private static final String BEARER = "bearerAuth";
 
-    static {
-        // @CurrentUser UUID userId가 Swagger에 입력칸으로 나오지 않게 숨김
-        SpringDocUtils.getConfig().addAnnotationsToIgnore(CurrentUser.class);
-    }
+	static {
+		// @CurrentUser UUID userId가 Swagger에 입력칸으로 나오지 않게 숨김
+		SpringDocUtils.getConfig().addAnnotationsToIgnore(CurrentUser.class);
+	}
 
-    @Bean
-    OpenAPI openAPI() {
-        return new OpenAPI()
-            .info(new Info()
-                .title("냉장고 털이 API")
-                .description("냉장고 재료 관리와 레시피 추천 API")
-                .version("v1"))
-            .components(new Components()
-                .addSecuritySchemes(BEARER, new SecurityScheme()
-                    .type(SecurityScheme.Type.HTTP)
-                    .scheme("bearer")
-                    .bearerFormat("JWT")))
-            .addSecurityItem(new SecurityRequirement().addList(BEARER));
-    }
+	@Bean
+	OpenAPI openAPI() {
+		return new OpenAPI()
+			.info(new Info()
+				.title("냉장고 털이 API")
+				.description("냉장고 재료 관리와 레시피 추천 API")
+				.version("v1"))
+			.components(new Components()
+				.addSecuritySchemes(BEARER, new SecurityScheme()
+					.type(SecurityScheme.Type.HTTP)
+					.scheme("bearer")
+					.bearerFormat("JWT")))
+			.addSecurityItem(new SecurityRequirement().addList(BEARER));
+	}
 }

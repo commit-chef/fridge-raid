@@ -20,27 +20,27 @@ import org.springframework.security.core.context.SecurityContextHolder;
  */
 class CurrentUserArgumentResolverTest {
 
-    private final CurrentUserArgumentResolver resolver = new CurrentUserArgumentResolver();
+	private final CurrentUserArgumentResolver resolver = new CurrentUserArgumentResolver();
 
-    @AfterEach
-    void clear() {
-        SecurityContextHolder.clearContext();
-    }
+	@AfterEach
+	void clear() {
+		SecurityContextHolder.clearContext();
+	}
 
-    @Test
-    @DisplayName("로그인 정보의 이름을 UUID로 돌려준다")
-    void 사용자_id() {
-        UUID id = UUID.randomUUID();
-        SecurityContextHolder.getContext()
-            .setAuthentication(new UsernamePasswordAuthenticationToken(id.toString(), null, List.of()));
+	@Test
+	@DisplayName("로그인 정보의 이름을 UUID로 돌려준다")
+	void 사용자_id() {
+		UUID id = UUID.randomUUID();
+		SecurityContextHolder.getContext()
+			.setAuthentication(new UsernamePasswordAuthenticationToken(id.toString(), null, List.of()));
 
-        assertThat(resolver.resolveArgument(null, null, null, null)).isEqualTo(id);
-    }
+		assertThat(resolver.resolveArgument(null, null, null, null)).isEqualTo(id);
+	}
 
-    @Test
-    @DisplayName("로그인 정보가 없으면 401")
-    void 로그인_없음() {
-        assertThatThrownBy(() -> resolver.resolveArgument(null, null, null, null))
-            .isInstanceOf(BusinessException.class);
-    }
+	@Test
+	@DisplayName("로그인 정보가 없으면 401")
+	void 로그인_없음() {
+		assertThatThrownBy(() -> resolver.resolveArgument(null, null, null, null))
+			.isInstanceOf(BusinessException.class);
+	}
 }

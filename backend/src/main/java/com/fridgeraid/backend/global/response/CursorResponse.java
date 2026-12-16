@@ -15,16 +15,16 @@ import java.util.function.Function;
  */
 public record CursorResponse<T>(List<T> items, String nextCursor) {
 
-    /**
-     * @param fetched  size+1개까지 조회한 결과 (하나 더 있으면 다음 페이지가 있다는 뜻)
-     * @param size     한 페이지 크기
-     * @param cursorOf 항목에서 커서 값을 꺼내는 함수
-     */
-    public static <T> CursorResponse<T> of(List<T> fetched, int size, Function<T, String> cursorOf) {
-        if (fetched.size() <= size) {
-            return new CursorResponse<>(fetched, null);
-        }
-        List<T> page = fetched.subList(0, size);
-        return new CursorResponse<>(page, cursorOf.apply(page.get(size - 1)));
-    }
+	/**
+	 * @param fetched  size+1개까지 조회한 결과 (하나 더 있으면 다음 페이지가 있다는 뜻)
+	 * @param size     한 페이지 크기
+	 * @param cursorOf 항목에서 커서 값을 꺼내는 함수
+	 */
+	public static <T> CursorResponse<T> of(List<T> fetched, int size, Function<T, String> cursorOf) {
+		if (fetched.size() <= size) {
+			return new CursorResponse<>(fetched, null);
+		}
+		List<T> page = fetched.subList(0, size);
+		return new CursorResponse<>(page, cursorOf.apply(page.get(size - 1)));
+	}
 }

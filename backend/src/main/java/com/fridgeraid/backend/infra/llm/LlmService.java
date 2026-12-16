@@ -24,26 +24,26 @@ import tools.jackson.databind.ObjectMapper;
 @RequiredArgsConstructor
 public class LlmService {
 
-    private static final int MAX_ATTEMPTS = 2;
+	private static final int MAX_ATTEMPTS = 2;
 
-    private final GeminiClient geminiClient;
-    private final ObjectMapper objectMapper;
-    private final Validator validator;
+	private final GeminiClient geminiClient;
+	private final ObjectMapper objectMapper;
+	private final Validator validator;
 
-    public <T> T generate(String prompt, Class<T> type) {
-        for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
-            String json = geminiClient.generateJson(prompt);
-            try {
-                T result = objectMapper.readValue(json, type);
-                Set<ConstraintViolation<T>> violations = validator.validate(result);
-                if (violations.isEmpty()) {
-                    return result;
-                }
-                log.warn("[AI] 응답 검증 실패 {}회차: {}", attempt, violations.iterator().next().getMessage());
-            } catch (RuntimeException e) {
-                log.warn("[AI] 응답 JSON 변환 실패 {}회차: {}", attempt, e.getMessage());
-            }
-        }
-        throw new BusinessException(CommonErrorCode.AI_ERROR);
-    }
+	public <T> T generate(String prompt, Class<T> type) {
+		for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+			String json = geminiClient.generateJson(prompt);
+			try {
+				T result = objectMapper.readValue(json, type);
+				Set<ConstraintViolation<T>> violations = validator.validate(result);
+				if (violations.isEmpty()) {
+					return result;
+				}
+				log.warn("[AI] 응답 검증 실패 {}회차: {}", attempt, violations.iterator().next().getMessage());
+			} catch (RuntimeException e) {
+				log.warn("[AI] 응답 JSON 변환 실패 {}회차: {}", attempt, e.getMessage());
+			}
+		}
+		throw new BusinessException(CommonErrorCode.AI_ERROR);
+	}
 }
