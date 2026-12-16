@@ -5,6 +5,8 @@ import com.fridgeraid.backend.global.error.CommonErrorCode;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validator;
 import java.util.Set;
+import java.util.UUID;
+
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -29,9 +31,11 @@ public class LlmService {
 	private final GeminiClient geminiClient;
 	private final ObjectMapper objectMapper;
 	private final Validator validator;
-
-	public <T> T generate(String prompt, Class<T> type) {
-		for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    private final AiRateLimiter aiRateLimiter;
+    
+    public <T> T generate(UUID userId, String prompt, Class<T> type) {
+        aiRateLimiter.check(userId);
+        for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
 			String json = geminiClient.generateJson(prompt);
 			try {
 				T result = objectMapper.readValue(json, type);

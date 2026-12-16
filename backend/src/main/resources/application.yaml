@@ -37,4 +37,7 @@ app:
     api-key: ${GEMINI_API_KEY:}      # 환경변수에서 읽음. 없으면 빈 값
     connect-timeout: 5s
     read-timeout: 30s
-
+  ai:
+    rate-limit:
+      max-requests: 10    # 사용자 한 명당
+      window: 1m          # 1분 동안
