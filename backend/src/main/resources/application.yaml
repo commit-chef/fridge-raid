@@ -7,6 +7,10 @@ spring:
     hibernate:
       ddl-auto: validate
     open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: Asia/Seoul
   jackson:
     time-zone: Asia/Seoul
   # Supabase 로그인 토큰(JWT) 검증. SUPABASE_URL은 환경 변수로 넣는다 (예: https://abcd.supabase.co)
@@ -37,3 +41,13 @@ management:
 app:
   cors:
     allowed-origins: http://localhost:3000
+  gemini:
+    base-url: https://generativelanguage.googleapis.com/v1beta
+    model: gemini-3.8-flash
+    api-key: ${GEMINI_API_KEY:}      # 환경변수에서 읽음. 없으면 빈 값
+    connect-timeout: 5s
+    read-timeout: 30s
+  ai:
+    rate-limit:
+      max-requests: 10    # 사용자 한 명당
+      window: 1m          # 1분 동안
