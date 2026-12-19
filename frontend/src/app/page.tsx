@@ -3,38 +3,39 @@
 /**
  * 파일명 : page.tsx
  * 설명   : 임시 확인 화면 (홈 화면을 만들 때 교체한다)
- *          - 서버 연결 확인: 백엔드 /actuator/health 호출 (혜린)
- *          - 공통 UI 확인: 디자인 토큰, Button, Input, 토스트 (승주)
- * 작성자 : 혜린, 승주
+ *          - 서버 연결 확인: api-client로 /api/codes?group=UNIT 호출 (단위 8개가 나오면 성공)
+ *          - 공통 UI 확인: 디자인 토큰, Button, Input, 토스트
+ * 작성자 : 혜린, 김승주
  * 작성일 : 2026-12-19
  */
 import { useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { useToast } from '@/lib/hooks/useToast';
-import { env } from '@/lib/env';
+import { api } from '@/lib/api/client';
+import { getErrorMessage } from '@/lib/messages';
 
-async function fetchHealth(): Promise<{ status: string }> {
-  const res = await fetch(`${env.apiUrl}/actuator/health`);
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return res.json();
-}
+type CodeResponse = { code: string; name: string };
 
 export default function Home() {
   const toast = useToast();
-  const { data, isPending, isError } = useQuery({
-    queryKey: ['health'],
-    queryFn: fetchHealth,
+  const { data, isPending, error } = useQuery({
+    queryKey: ['codes', 'UNIT'],
+    queryFn: () => api.get<CodeResponse[]>('/api/codes', { group: 'UNIT' }),
   });
 
   return (
     <main className="flex flex-col gap-6 p-5">
-      {/* 서버 연결 확인 (혜린) */}
+      {/* 서버 연결 확인 (api-client) */}
       <section className="flex flex-col gap-1 rounded-card bg-surface p-4">
         <h2 className="text-title-3">서버 연결</h2>
-        {isPending && <p className="text-caption text-ink-600">서버 확인 중…</p>}
-        {isError && <p className="text-caption text-danger-text">연결 실패 (백엔드 실행·CORS 확인)</p>}
-        {data && <p className="text-caption text-primary">서버 연결됨 ({data.status})</p>}
+        {isPending && <p className="text-caption text-ink-600">불러오는 중…</p>}
+        {error && <p className="text-caption text-danger-text">{getErrorMessage(error)}</p>}
+        {data && (
+          <p className="text-caption text-primary">
+            단위 {data.length}개: {data.map((c) => c.name).join(', ')}
+          </p>
+        )}
       </section>
 
       {/* 디자인 토큰 확인 */}

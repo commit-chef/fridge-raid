@@ -4,7 +4,7 @@
  *          - label을 주면 위에 이름표가 붙고, 눌렀을 때 입력칸에 포커스가 간다.
  *          - error를 주면 빨간 테두리와 아래 문구가 보인다. (백엔드 VALIDATION_ERROR의 reason을 그대로 넣으면 됨)
  *          사용 예) <Input label="재료 이름" value={name} onChange={...} error={errors.name} />
- * 작성자 : 승주
+ * 작성자 : 김승주
  * 작성일 : 2026-12-19
  */
 import { useId, type InputHTMLAttributes, type TextareaHTMLAttributes } from 'react';
