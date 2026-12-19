@@ -24,18 +24,22 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class AiPingController {
 
-    private final LlmService llmService;
+	private final LlmService llmService;
 
-    @GetMapping("/api/dev/ai-ping")
-    public AiPingResponse ping(@CurrentUser UUID userId, @RequestParam String q) {
-        String prompt = """
+	@GetMapping("/api/dev/ai-ping")
+	public AiPingResponse ping(@CurrentUser
+	UUID userId, @RequestParam
+	String q) {
+		String prompt = """
 			너는 요리 도우미다. 재료 "%s"로 만들 수 있는 한국 가정식 메뉴 하나를 추천해라.
 			반드시 다음 JSON 형식으로만 답한다: {"menu": "메뉴 이름", "reason": "한 문장 이유"}
 			""".formatted(q);
-        return llmService.generate(userId, prompt, AiPingResponse.class);
-    }
+		return llmService.generate(userId, prompt, AiPingResponse.class);
+	}
 
-    /** AI 답 모양. 둘 중 하나라도 비어 있으면 검증 실패로 보고 1번 다시 요청한다. */
-    public record AiPingResponse(@NotBlank String menu, @NotBlank String reason) {
-    }
+	/** AI 답 모양. 둘 중 하나라도 비어 있으면 검증 실패로 보고 1번 다시 요청한다. */
+	public record AiPingResponse(@NotBlank
+	String menu, @NotBlank
+	String reason) {
+	}
 }
