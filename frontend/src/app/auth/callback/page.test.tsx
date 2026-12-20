@@ -7,7 +7,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen, waitFor } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
-import { ApiError } from '@/features/auth/api';
+import { ApiError } from '@/lib/api/api-error';
 import AuthCallbackPage from './page';
 
 const replace = vi.fn();

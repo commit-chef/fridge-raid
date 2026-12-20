@@ -26,7 +26,8 @@ export async function completeLogin(): Promise<RegisterMeResponse> {
   const { data, error } = await getSupabase().auth.getSession();
   if (error) throw error;
   if (!data.session) throw new Error('로그인 정보가 없어요.');
-  return registerMe(data.session.access_token);
+  // 토큰은 api.ts에서 등록한 setTokenProvider가 붙여 준다
+  return registerMe();
 }
 
 export function useCompleteLogin() {
