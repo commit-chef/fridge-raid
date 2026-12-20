@@ -1,8 +1,8 @@
--- 파일명 : V3__create_users.sql
+-- 파일명 : V2__create_users.sql
 -- 설명   : 회원(C-01) 테이블 생성 - users, user_withdrawals, push_tokens
 -- 작성자 : 전혜린
 -- 작성일 : 2026-12-14
--- 비고   : 승주 V2와 겹치지 않게 V2에서 V3으로 번호 변경 (2026-12-18 전혜린)
+-- 비고   : 승주와 다시 합의해 V2로 결정 (V3 → V2, 2026-12-20 전혜린)
 
 -- 회원. id는 Supabase JWT의 sub(uuid)를 그대로 쓴다. auth.users에 FK는 걸지 않는다
 CREATE TABLE users (

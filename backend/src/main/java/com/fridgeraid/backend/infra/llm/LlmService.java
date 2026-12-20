@@ -31,11 +31,11 @@ public class LlmService {
 	private final GeminiClient geminiClient;
 	private final ObjectMapper objectMapper;
 	private final Validator validator;
-    private final AiRateLimiter aiRateLimiter;
-    
-    public <T> T generate(UUID userId, String prompt, Class<T> type) {
-        aiRateLimiter.check(userId);
-        for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+	private final AiRateLimiter aiRateLimiter;
+
+	public <T> T generate(UUID userId, String prompt, Class<T> type) {
+		aiRateLimiter.check(userId);
+		for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
 			String json = geminiClient.generateJson(prompt);
 			try {
 				T result = objectMapper.readValue(json, type);
