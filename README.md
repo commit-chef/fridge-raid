@@ -35,23 +35,46 @@
 
 ### 백엔드
 
-필요한 것: JDK 21, Docker Desktop
+필요한 것: JDK 21, Docker Desktop, Supabase 프로젝트 URL
 
 ```bash
-# 1. DB·Redis 띄우기 (저장소 루트에서) -> todo: 혜린 추후 내용 수정
+# 1. DB·Redis 띄우기 (저장소 루트에서)
 docker compose up -d
 
-# 2. 실행 (backend 폴더에서)
+# 2. 로그인 토큰 검증용 환경 변수 넣기 (backend 폴더에서)
 cd backend
+export SUPABASE_URL="<Supabase Project URL>"
+
+# 3. 실행
 ./gradlew bootRun
 ```
 
-Docker가 없으면 H2(메모리 DB)로 실행할 수 있다.
+Windows PowerShell에서는 2·3번을 이렇게 실행한다.
+
+```powershell
+cd backend
+$env:SUPABASE_URL="<Supabase Project URL>"
+.\gradlew.bat bootRun
+```
+
+`$env:`로 넣은 값은 그 터미널 창에서만 유지된다. 새 창을 열면 다시 넣는다.
+
+Docker가 없으면 H2(메모리 DB)로 실행할 수 있다. 이때도 로그인을 쓰려면 `SUPABASE_URL`을 먼저 넣는다.
 
 ```bash
 cd backend
 ./gradlew bootRun --args='--spring.profiles.active=h2'
 ```
+
+#### 백엔드 환경 변수
+
+| 이름 | 설명 | 어디서 찾나 |
+|---|---|---|
+| `SUPABASE_URL` | 로그인 토큰(JWT) 검증에 쓰는 Supabase 주소 (예: `https://abcd.supabase.co`) | Supabase 대시보드 > Project Settings > Data API > Project URL |
+
+`SUPABASE_URL`이 없어도 서버는 뜨지만, 로그인한 사용자의 요청은 토큰 검증에 실패한다(401). 배포 서버에도 같은 값이 필요하다.
+
+IntelliJ에서 실행할 때는 Run > Edit Configurations에서 `FridgeRaidBackendApplication`을 고르고, Environment variables에 `SUPABASE_URL=<Supabase Project URL>`을 넣는다.
 
 실행되면 확인한다.
 
@@ -75,6 +98,14 @@ pnpm dev
 ```
 
 Windows PowerShell에서는 1번을 `Copy-Item .env.example .env.local`로 실행한다.
+
+`.env.local`에 값을 채운다. 실제 값은 팀원에게 받거나 Supabase 대시보드에서 찾는다.
+
+| 이름 | 설명 | 어디서 찾나 |
+|---|---|---|
+| `NEXT_PUBLIC_API_URL` | 백엔드 주소 | 로컬은 `http://localhost:8080` |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase 주소 (백엔드 `SUPABASE_URL`과 같은 값) | Supabase 대시보드 > Project Settings > Data API > Project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase 공개 키 (publishable key) | Supabase 대시보드 > Project Settings > API Keys |
 
 실행되면 확인한다.
 
