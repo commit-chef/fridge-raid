@@ -22,29 +22,29 @@ import org.springframework.context.annotation.Import;
 @Import(TestcontainersConfiguration.class)
 class AiRateLimiterTest {
 
-    @Autowired
-    private AiRateLimiter rateLimiter;
+	@Autowired
+	private AiRateLimiter rateLimiter;
 
-    @Test
-    @DisplayName("3번까지는 통과하고 4번째는 RATE_LIMITED")
-    void 제한() {
-        UUID userId = UUID.randomUUID();
+	@Test
+	@DisplayName("3번까지는 통과하고 4번째는 RATE_LIMITED")
+	void 제한() {
+		UUID userId = UUID.randomUUID();
 
-        for (int i = 0; i < 3; i++) {
-            assertThatCode(() -> rateLimiter.check(userId)).doesNotThrowAnyException();
-        }
-        assertThatThrownBy(() -> rateLimiter.check(userId)).isInstanceOf(BusinessException.class);
-    }
+		for (int i = 0; i < 3; i++) {
+			assertThatCode(() -> rateLimiter.check(userId)).doesNotThrowAnyException();
+		}
+		assertThatThrownBy(() -> rateLimiter.check(userId)).isInstanceOf(BusinessException.class);
+	}
 
-    @Test
-    @DisplayName("사용자마다 따로 센다")
-    void 사용자별() {
-        UUID a = UUID.randomUUID();
-        UUID b = UUID.randomUUID();
-        for (int i = 0; i < 3; i++) {
-            rateLimiter.check(a);
-        }
+	@Test
+	@DisplayName("사용자마다 따로 센다")
+	void 사용자별() {
+		UUID a = UUID.randomUUID();
+		UUID b = UUID.randomUUID();
+		for (int i = 0; i < 3; i++) {
+			rateLimiter.check(a);
+		}
 
-        assertThatCode(() -> rateLimiter.check(b)).doesNotThrowAnyException();
-    }
+		assertThatCode(() -> rateLimiter.check(b)).doesNotThrowAnyException();
+	}
 }

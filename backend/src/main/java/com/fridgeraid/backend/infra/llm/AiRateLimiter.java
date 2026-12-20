@@ -24,30 +24,32 @@ import org.springframework.stereotype.Component;
 @Component
 public class AiRateLimiter {
 
-    private static final String KEY_PREFIX = "ratelimit:ai:";
+	private static final String KEY_PREFIX = "ratelimit:ai:";
 
-    private final StringRedisTemplate redisTemplate;
-    private final int maxRequests;
-    private final Duration window;
+	private final StringRedisTemplate redisTemplate;
+	private final int maxRequests;
+	private final Duration window;
 
-    public AiRateLimiter(StringRedisTemplate redisTemplate,
-                         @Value("${app.ai.rate-limit.max-requests}") int maxRequests,
-                         @Value("${app.ai.rate-limit.window}") Duration window) {
-        this.redisTemplate = redisTemplate;
-        this.maxRequests = maxRequests;
-        this.window = window;
-    }
+	public AiRateLimiter(StringRedisTemplate redisTemplate,
+		@Value("${app.ai.rate-limit.max-requests}")
+		int maxRequests,
+		@Value("${app.ai.rate-limit.window}")
+		Duration window) {
+		this.redisTemplate = redisTemplate;
+		this.maxRequests = maxRequests;
+		this.window = window;
+	}
 
-    /** 호출 한 번을 세고, 제한을 넘으면 예외 */
-    public void check(UUID userId) {
-        String key = KEY_PREFIX + userId;
-        Long count = redisTemplate.opsForValue().increment(key);
-        if (count != null && (count == 1 || redisTemplate.getExpire(key) < 0)) {
-            redisTemplate.expire(key, window);
-        }
-        if (count != null && count > maxRequests) {
-            log.info("[RATE_LIMITED] userId={} count={}", userId, count);
-            throw new BusinessException(CommonErrorCode.RATE_LIMITED);
-        }
-    }
+	/** 호출 한 번을 세고, 제한을 넘으면 예외 */
+	public void check(UUID userId) {
+		String key = KEY_PREFIX + userId;
+		Long count = redisTemplate.opsForValue().increment(key);
+		if (count != null && (count == 1 || redisTemplate.getExpire(key) < 0)) {
+			redisTemplate.expire(key, window);
+		}
+		if (count != null && count > maxRequests) {
+			log.info("[RATE_LIMITED] userId={} count={}", userId, count);
+			throw new BusinessException(CommonErrorCode.RATE_LIMITED);
+		}
+	}
 }
