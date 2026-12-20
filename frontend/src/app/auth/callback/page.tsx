@@ -12,8 +12,8 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef } from 'react';
-import { ApiError } from '@/features/auth/api';
 import { useCompleteLogin } from '@/features/auth/hooks';
+import { getErrorMessage } from '@/lib/api/messages';
 
 const HOME_PATH = '/';
 const FIRST_LOGIN_PATH = '/'; // TODO: S-02 알림 권한 안내 주소
@@ -34,10 +34,7 @@ export default function AuthCallbackPage() {
   }, [mutate, router]);
 
   if (isError) {
-    const message =
-      error instanceof ApiError
-        ? error.message
-        : '로그인을 마치지 못했어요. 다시 시도해 주세요.';
+    const message = getErrorMessage(error);
     return (
       <main className="flex min-h-screen flex-col items-center justify-center gap-4 px-6 text-center">
         <p role="alert" className="text-red-600">
