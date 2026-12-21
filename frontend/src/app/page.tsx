@@ -6,9 +6,10 @@
  *          - 서버 연결 확인: api-client로 /api/codes?group=UNIT 호출 (단위 8개가 나오면 성공)
  *          - 공통 UI 확인: 디자인 토큰, Button, Input, 토스트
  *          - 2단계 UI 확인: Chip, ListRow, Checkbox, BottomSheet, ConfirmDialog
+ *          - 3단계 UI 확인: DdayBadge, IngredientTag
  * 작성자 : 혜린, 김승주
  * 작성일 : 2026-12-19
- * 수정일 : 2026-12-22 2단계 UI 확인 추가
+ * 수정일 : 2026-12-21 2·3단계 UI 확인 추가
  */
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
@@ -19,6 +20,8 @@ import { ConfirmDialog } from '@/components/ui/Dialog';
 import { Chip } from '@/components/ui/Chip';
 import { ListRow } from '@/components/ui/ListRow';
 import { Checkbox } from '@/components/ui/Checkbox';
+import { DdayBadge } from '@/components/ui/DdayBadge';
+import { IngredientTag } from '@/components/ui/IngredientTag';
 import { useToast } from '@/lib/hooks/useToast';
 import { api } from '@/lib/api/client';
 import { getErrorMessage } from '@/lib/messages';
@@ -59,11 +62,6 @@ export default function Home() {
       <section className="flex flex-col gap-2">
         <h1 className="text-title-1">오늘 쓸 재료를 골라요</h1>
         <p className="text-caption text-ink-600">세이지 그린 토큰 확인</p>
-        <div className="flex gap-2">
-          <span className="rounded-full bg-danger-soft px-2 text-label text-danger-text">D-1</span>
-          <span className="rounded-full bg-warning-soft px-2 text-label text-warning-text">D-3</span>
-          <span className="rounded-full bg-neutral-soft px-2 text-label text-ink-600">D-7</span>
-        </div>
       </section>
 
       {/* 입력칸 확인 */}
@@ -91,6 +89,20 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 3단계 UI 확인: 유통기한 배지, 고른 재료 칩 */}
+      <section className="flex flex-col gap-3">
+        <div className="flex flex-wrap gap-2">
+          {[-1, 0, 1, 2, 3, 7].map((d) => (
+            <DdayBadge key={d} days={d} />
+          ))}
+        </div>
+        <div className="flex gap-2 overflow-x-auto">
+          <IngredientTag name="계란" days={1} onRemove={() => toast.success('뺐어요')} />
+          <IngredientTag name="양파" days={5} onRemove={() => toast.success('뺐어요')} />
+          <IngredientTag name="마요네즈" isNew onRemove={() => toast.success('뺐어요')} />
+        </div>
+      </section>
+
       {/* 2단계 UI 확인 */}
       <section className="flex flex-col gap-3">
         <div className="flex flex-wrap gap-2">
@@ -107,9 +119,7 @@ export default function Home() {
             left={<Checkbox checked={bought} onCheckedChange={setBought} />}
             title="우유"
             description="1개 · 냉장"
-            right={
-              <span className="rounded-full bg-danger-soft px-2 text-label text-danger-text">D-1</span>
-            }
+            right={<DdayBadge days={1} />}
           />
           <ListRow
             title="설정"
