@@ -9,4 +9,5 @@ export const LIMITS = {
   nameMaxLength: 20, // 재료 이름 20자
   pageSize: 20, // 목록 한 번에 20개
   searchDebounceMs: 300, // 검색 입력이 멈춘 뒤 300ms 후 호출
+  skeletonDelayMs: 300, // 로딩이 300ms 넘을 때만 스켈레톤 표시
 } as const;

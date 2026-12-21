@@ -6,6 +6,12 @@
  * 작성자 : 김승주
  * 작성일 : 2026-12-21
  */
+import type { FridgeListParams } from '@/features/fridge/types';
+
 export const queryKeys = {
   codes: (group: string) => ['codes', group] as const,
+  fridge: {
+    all: ['fridge'] as const,
+    list: (params: FridgeListParams) => ['fridge', 'list', params] as const,
+  },
 };

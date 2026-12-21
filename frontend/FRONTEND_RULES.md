@@ -112,12 +112,16 @@ src/
 | `Checkbox` | 체크 | `<Checkbox checked={v} onCheckedChange={setV} label="우유" />` |
 | `BottomSheet` | 아래에서 올라오는 시트 | `<BottomSheet open={open} onOpenChange={setOpen} title="재료 추가" footer={<Button>추가</Button>}>...</BottomSheet>` |
 | `ConfirmDialog` | 삭제 같은 확인 창 | `<ConfirmDialog open={open} onOpenChange={setOpen} title="삭제할까요?" confirmLabel="삭제" danger onConfirm={...} />` |
-| `DdayBadge` | 유통기한 표시 | `<DdayBadge days={daysUntil(item.expiresAt)} />` |
+| `DdayBadge` | 유통기한 표시 | `<DdayBadge days={daysUntil(item.expiresAt)} />`, 추정 기한은 `estimated` ("약 D-4") |
 | `IngredientTag` | 고른 재료 칩 (D-day, 새 재료) | `<IngredientTag name="계란" days={2} onRemove={...} />`, `isNew` |
+| `SegmentedTabs` | 2~3칸 탭 (보관 중 / 지난 재료) | `<SegmentedTabs value={tab} onChange={setTab} options={[{ value: 'active', label: '보관 중', count: 12 }]} />` |
+| `Skeleton` | 불러오는 중 자리 표시 | `<Skeleton className="h-4 w-1/2" />`, `useDelayedFlag(isPending)`과 같이 써서 300ms 뒤에만 보이게 |
+| `EmptyState` | 빈 목록 안내 | `<EmptyState title="냉장고가 비어 있어요" description="..." action={<Button>...</Button>} />` |
+| `ErrorState` | 목록 불러오기 실패 + 다시 시도 | `<ErrorState error={error} onRetry={refetch} retrying={isFetching} />`, 훅에 `meta: { silent: true }` |
 
 ### 아직 없는 것 (필요한 화면을 만들 때 추가)
 
-Stepper(수량 ±), SegmentedTabs, Toggle, FAB, 고른 재료 트레이, Spinner, Skeleton, EmptyState, ErrorState, ChatView, ImagePicker.
+Stepper(수량 ±), Toggle, FAB(지금은 S-30 page.tsx 안에만 있음), 고른 재료 트레이, Spinner, ChatView, ImagePicker.
 만들기 전에 승주에게 먼저 말한다. 둘이 같은 것을 따로 만들지 않기 위해서다.
 
 ---
@@ -129,9 +133,10 @@ Stepper(수량 ±), SegmentedTabs, Toggle, FAB, 고른 재료 트레이, Spinner
 | `cn` | `lib/utils/cn` | 클래스 합치기 `cn('p-4', active && 'text-primary')` |
 | `daysUntil`, `formatDday`, `todaySeoul` | `lib/utils/date` | D-day는 항상 이것으로 계산 (서울 시간) |
 | `useToast` | `lib/hooks/useToast` | `toast.success(TOAST_MESSAGES.added)` |
+| `useDelayedFlag` | `lib/hooks/useDelayedFlag` | `const showSkeleton = useDelayedFlag(isPending)` (300ms 넘게 로딩일 때만 true) |
 | `ROUTES` | `lib/routes` | `router.push(ROUTES.fridge)`, 주소 문자열 직접 쓰지 않기 |
 | `queryKeys` | `lib/query-keys` | 캐시 키. 새 기능은 여기에 키를 추가 |
-| `LIMITS` | `lib/constants` | 사진 3장, 이름 20자, 페이지 20, 검색 대기 300ms |
+| `LIMITS` | `lib/constants` | 사진 3장, 이름 20자, 페이지 20, 검색 대기 300ms, 스켈레톤 대기 300ms |
 | `ERROR_MESSAGES`, `TOAST_MESSAGES`, `getErrorMessage` | `lib/messages` | 문구는 여기에 모은다 |
 
 ---
